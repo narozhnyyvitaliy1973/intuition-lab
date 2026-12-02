@@ -240,6 +240,12 @@ permutation p (two-sided):
 - Pre-registered: H1 not supported (A top 10 = 13 vs 8.57; the opposite direction has
   P = 0.047). H2 not supported (I percentile 0.497, P = 0.54).
 
+### 2026-12-02 — submitted to Kiroween 2026
+- Devpost project "Intuition Lab", category Frankenstein; repository
+  github.com/narozhnyyvitaliy1973/intuition-lab; demo video https://youtu.be/m56ShpU1m6s
+  (2:53, synthesized narration). Editable until 2026-12-04 14:00 PT; no changes to the
+  repository after the deadline.
+
 ### 2026-12-01 — KENO stage change (from the next session on)
 - At the participant's request the KENO stage uses his own picture (`data/keno-background.jpg`)
   with 2 × 10 result cells. While a ball is shown, its number appears in the cells where it
