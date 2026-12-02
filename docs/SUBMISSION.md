@@ -108,7 +108,7 @@ anyone run a sealed self-test.
 
 ## Demo video (under 3 minutes)
 
-Script: `docs/VIDEO_SCRIPT.md`.
+https://youtu.be/m56ShpU1m6s (script: `docs/VIDEO_SCRIPT.md`, narration: `docs/video/narration.json`).
 
 ## Disclosures
 
