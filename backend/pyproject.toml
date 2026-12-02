@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intuition-lab"
+version = "0.1.0"
+description = "Intuition Lab: pre-registered GSR/AI experiment laboratory and evidence showcase"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+lab = [
+    "fastapi==0.115.6",
+    "uvicorn==0.34.0",
+    "pydantic==2.10.4",
+]
+train = [
+    "numpy==2.2.1",
+    "scikit-learn==1.6.0",
+]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "hypothesis==6.123.2",
+    "ruff==0.8.4",
+    "mypy==1.14.0",
+]
+
+[project.scripts]
+il = "intuition_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+intuition_lab = ["storage/*.sql"]
+
+# Ruff configuration lives in ../ruff.toml (shared by backend/src and tests).
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+files = ["src"]

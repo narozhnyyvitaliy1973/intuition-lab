@@ -1,0 +1,64 @@
+# =============================================================================
+# Intuition Lab — repository safety rules (prepared BEFORE `git init`)
+#
+# IMPORTANT (competition rule): the Kiro configuration directory at the repository
+# root and all of its sub-folders must stay tracked. Never add it (or anything
+# under it) to this file.
+# =============================================================================
+
+# --- Legacy reference material (contains hard-coded credentials) -------------
+_reference/
+sketch_*
+session_*.csv
+session_*_validation.json
+
+# --- Local secrets and configuration ------------------------------------------
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+*.pem
+*.key
+*.pfx
+id_rsa*
+id_ed25519*
+
+# --- Private laboratory data (never published directly) ------------------------
+# Published data goes only through the approved export into `showcase-data/`.
+data/
+backups/
+exports/
+verification-output/
+lab-recordings/
+participants/
+consent/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+
+# --- Node / frontend ----------------------------------------------------------
+node_modules/
+dist/
+.vite/
+coverage/
+
+# --- Logs and OS/editor noise --------------------------------------------------
+*.log
+.DS_Store
+Thumbs.db
+.idea/

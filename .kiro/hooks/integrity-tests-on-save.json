@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Integrity tests on save of core modules",
+      "trigger": "PostFileSave",
+      "description": "Runs the module-boundary, signal, device and safety tests after a core module is saved.",
+      "matcher": "intuition_lab[\\\\/](core|engine|storage|rng|ai|signal|devices|bundle|playback)[\\\\/].*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"if (Test-Path hak/scripts) { Set-Location hak }; ./scripts/hook-integrity.ps1\"",
+        "timeout": 120
+      }
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "spec": "IL-CJSON v1",
+  "note": "valid: canonical(parse(value_json)) == canonical and sha256 matches; invalid: is_canonical(text) must be false",
+  "valid": [
+    {
+      "name": "empty_object",
+      "value_json": "{}",
+      "canonical": "{}",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "empty_array",
+      "value_json": "[]",
+      "canonical": "[]",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "null",
+      "value_json": "null",
+      "canonical": "null",
+      "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "name": "booleans",
+      "value_json": "[true,false]",
+      "canonical": "[true,false]",
+      "sha256": "153c9dbcc7025ecd7e50ce6d83f1995233dfc636bc869098e3a8d84288fd938a"
+    },
+    {
+      "name": "nested_key_order",
+      "value_json": "{\"b\":{\"z\":1,\"a\":[3,2,1]},\"a\":0,\"B\":2,\"_\":3, \" \":4}",
+      "canonical": "{\" \":4,\"B\":2,\"_\":3,\"a\":0,\"b\":{\"a\":[3,2,1],\"z\":1}}",
+      "sha256": "4ad925e99caec46013752ff4d03b3a3116dc9be1df52387ec2c55a3e8e614dbe"
+    },
+    {
+      "name": "quote_backslash_slash",
+      "value_json": "\"a\\\"b\\\\c/d\"",
+      "canonical": "\"a\\\"b\\\\c/d\"",
+      "sha256": "f7d22f20b73dd9230defe5b9504d1e4c3a320bfa744a7628e1df47c277dd7410"
+    },
+    {
+      "name": "short_escapes",
+      "value_json": "\"\\b\\t\\n\\f\\r\"",
+      "canonical": "\"\\b\\t\\n\\f\\r\"",
+      "sha256": "6e62a535b04fecef3e63e0a67bc2a0657383132fed040cbe7fcb725ed72bae27"
+    },
+    {
+      "name": "all_c0_controls",
+      "value_json": "\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\"",
+      "canonical": "\"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\"",
+      "sha256": "f144bcffbdbaea0a670956fb0a3edd44ce6bc4dedc77c30cfc14f40034044739"
+    },
+    {
+      "name": "del",
+      "value_json": "\"\\u007f\"",
+      "canonical": "\"\\u007f\"",
+      "sha256": "226453a6508483054f1ddc449c26b45077f5a45d993034f0f5f04f3f9801c32c"
+    },
+    {
+      "name": "latin1_and_e_acute",
+      "value_json": "\"\\u0080\\u00e9\"",
+      "canonical": "\"\\u0080\\u00e9\"",
+      "sha256": "97fbd93198acf7027d68313700ed3394a9b081cae476b51c3dd1f4cd44a6e33b"
+    },
+    {
+      "name": "line_separator",
+      "value_json": "\"\\u2028\\u2029\"",
+      "canonical": "\"\\u2028\\u2029\"",
+      "sha256": "b36c0076c7e28a52a8a9cb89306b164f887df89d715680d7b1ca8a858a8f3d33"
+    },
+    {
+      "name": "bmp_max",
+      "value_json": "\"\\uffff\"",
+      "canonical": "\"\\uffff\"",
+      "sha256": "1ef1b6da15ca38e4564f03db3fa65252bcdd156176731c3b671fb2a6734fd8f2"
+    },
+    {
+      "name": "astral_emoji",
+      "value_json": "\"\\ud83d\\ude00\"",
+      "canonical": "\"\\ud83d\\ude00\"",
+      "sha256": "e30439cb87e140c0b998ad3095285abfec0294e2a8916f9a8f30d85734e6f82b"
+    },
+    {
+      "name": "mixed_scripts",
+      "value_json": "\"Gr\\u00fc\\u00dfe \\u041f\\u0440\\u0438\\u0432\\u0435\\u0442 \\u65e5\"",
+      "canonical": "\"Gr\\u00fc\\u00dfe \\u041f\\u0440\\u0438\\u0432\\u0435\\u0442 \\u65e5\"",
+      "sha256": "62ee1d44b7fd189fd8b4e09c8c60f460f766fc739cfea43b9dba4c5f6d16bb5c"
+    },
+    {
+      "name": "safe_integers",
+      "value_json": "[-9007199254740991,0,9007199254740991,-1]",
+      "canonical": "[-9007199254740991,0,9007199254740991,-1]",
+      "sha256": "87479a34f6ff5f5a5e0539da82b77591698798332840e58146609dcbf29e41f0"
+    },
+    {
+      "name": "printable_ascii",
+      "value_json": "\" !\\\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\"",
+      "canonical": "\" !\\\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\"",
+      "sha256": "35a3c3265b699ae6723a5d862a3f478168f9582861286e72ee38386c4c560717"
+    },
+    {
+      "name": "key_with_symbols",
+      "value_json": "{\"a-b\":1,\"a b\":2,\"a_b\":3,\"A\":4}",
+      "canonical": "{\"A\":4,\"a b\":2,\"a-b\":1,\"a_b\":3}",
+      "sha256": "63c6cf1fcfc8bd0c26c1feb086005e4bb74c2269db9962248fb55a2ddfbea951"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "negative_zero",
+      "text": "-0"
+    },
+    {
+      "name": "float",
+      "text": "1.0"
+    },
+    {
+      "name": "exponent",
+      "text": "1e3"
+    },
+    {
+      "name": "too_large_integer",
+      "text": "9007199254740992"
+    },
+    {
+      "name": "lone_surrogate",
+      "text": "\"\\ud800\""
+    },
+    {
+      "name": "non_ascii_key",
+      "text": "{\"\\u00e9\":1}"
+    },
+    {
+      "name": "duplicate_key",
+      "text": "{\"a\":1,\"a\":2}"
+    },
+    {
+      "name": "whitespace",
+      "text": "{\"a\": 1}"
+    },
+    {
+      "name": "unsorted_keys",
+      "text": "{\"b\":1,\"a\":2}"
+    },
+    {
+      "name": "uppercase_hex_escape",
+      "text": "\"\\u00E9\""
+    },
+    {
+      "name": "raw_non_ascii",
+      "text": "\"\u00e9\""
+    },
+    {
+      "name": "escaped_slash",
+      "text": "\"\\/\""
+    },
+    {
+      "name": "leading_plus_space",
+      "text": " 1"
+    }
+  ]
+}
