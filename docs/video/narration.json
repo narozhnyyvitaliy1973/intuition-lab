@@ -1,0 +1,16 @@
+{
+  "hook": "My skin reacts to lottery numbers, before the draw. This is Intuition Lab, built with Kiro.",
+  "story": "I am Vitaliy Narozhnyy, a scientist. All my life I have had an inverted gut feeling. When I worried, things went well. When I was calm, they did not. Science says the brain knows far more than we are aware of, and the body reacts before the mind knows why.",
+  "instrument": "So I built an instrument: a twenty euro skin sensor, an E S P thirty two, and Kiro as my engineering partner.",
+  "stage": "Every number of a real lottery rolls in once, in random order. Before each ball, ten seconds to relax. Then the ball stays for ten seconds, while the skin response is recorded. Each number also lights up where it would land if drawn. Brighter means more likely.",
+  "sealed": "Eight filters rank all seventy numbers. Every ranking is sealed in a hash chain before the draw. Nobody can change it afterwards. Not even me.",
+  "real": "This is a real session from December first. Sealed at six p m. The draw was at seven ten.",
+  "result": "After the official draw, filter F had three out of three, and five out of six.",
+  "grid": "Green frames mark the drawn numbers.",
+  "pilot": "Across seven real sessions, the skin filters ranked the drawn numbers above chance. Single events had odds of one in forty eight, one in a hundred and sixty one, and one in four hundred. This is a pilot with one person. Not yet proof.",
+  "atlas": "Here is the skin around each of the twenty drawn numbers.",
+  "shape": "On drawn balls, the level holds for about four seconds after the ball appears.",
+  "kiro": "Kiro built this with me. A spec first. Steering for scientific integrity. And hooks that scan every file for secrets.",
+  "github": "Everything is open, in the public repository: the spec, the hooks, and the steering documents.",
+  "ask": "Next: a real study, with forty people, medical grade sensors, and a protocol sealed in advance. We are looking for funding."
+}
